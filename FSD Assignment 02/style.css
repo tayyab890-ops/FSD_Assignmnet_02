@@ -1,0 +1,181 @@
+:root {
+  --accent: #0d6efd;
+  --success: #198754;
+  --danger: #dc3545;
+  --body-bg: #f8f9fa;
+  --card-bg: #ffffff;
+  --text: #212529;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --gradient: linear-gradient(135deg, #0d6efd 0%, #00bcd4 100%);
+}
+body {
+  background: var(--body-bg);
+  color: var(--text);
+  font-family: "Poppins", system-ui, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+/* ---------- Navbar ---------- */
+.navbar {
+  background: var(--gradient);
+  box-shadow: var(--shadow);
+}
+.navbar-brand, .navbar .nav-link {
+  color: #fff !important;
+  font-weight: 600;
+}
+.navbar .nav-link:hover {
+  color: #ffe082 !important;
+}
+/* ---------- Task Cards ---------- */
+.card-task {
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  transition: all 0.3s ease;
+  border-left: 4px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-task:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(13, 110, 253, 0.2);
+}
+.card-task::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: 2px;
+  background: var(--gradient);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: 0.3s ease;
+}
+.card-task:hover::before {
+  opacity: 1;
+}
+.task-done {
+  color: gray !important;
+  text-decoration: line-through;
+  opacity: 0.85;
+  background: linear-gradient(90deg, rgba(200, 200, 200, 0.06), rgba(200, 200, 200, 0.02));
+  border-left: 4px solid var(--success);
+}
+.badge-cat {
+  background: rgba(13, 110, 253, 0.1);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 0.25rem 0.5rem;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+.btn-sm-custom {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+}
+.btn-sm-custom:hover {
+  transform: scale(1.1);
+}
+.fade-out {
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.card-appear {
+  animation: cardIn 0.35s ease;
+}
+@keyframes cardIn {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.small-muted { font-size: 0.85rem; color: #6c757d; }
+.due-soon { color: #d97706; font-weight: 600; }
+
+.modal .form-label { font-weight: 600; }
+@media (min-width: 1200px) {
+  .col-xl-4 { max-width: 33.333%; }
+}
+body.dark-theme {
+  --body-bg: #0b0f19;
+  --card-bg: #1c2532;
+  --text: #e6eef8;
+  --accent: #00bcd4;
+  --gradient: linear-gradient(135deg, #00bcd4 0%, #007bff 100%);
+  --shadow: 0 4px 14px rgba(0, 188, 212, 0.15);
+}
+body.dark-theme {
+  background: var(--body-bg);
+  color: var(--text);
+}
+body.dark-theme .navbar {
+  background: var(--gradient);
+}
+body.dark-theme .card-task {
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+}
+body.dark-theme .form-control,
+body.dark-theme .form-select {
+  background: #2b3545;
+  color: #fff;
+  border: 1px solid #3e4b5f;
+}
+body.dark-theme .form-control::placeholder {
+  color: #bbb;
+}
+body.dark-theme .badge-cat {
+  background: rgba(0, 188, 212, 0.2);
+  color: #00bcd4;
+}
+
+body.dark-theme .task-done {
+  border-left: 4px solid var(--success);
+}
+
+body.dark-theme .card-task:hover {
+  box-shadow: 0 8px 22px rgba(0, 188, 212, 0.3);
+}
+footer {
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: #777;
+}
+body.dark-theme footer {
+  color: #aaa;
+}
+.theme-toggle {
+  appearance: none;
+  width: 50px;
+  height: 26px;
+  background: #ddd;
+  border-radius: 50px;
+  position: relative;
+  outline: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+.theme-toggle:checked {
+  background: #00bcd4;
+}
+.theme-toggle:checked::before {
+  transform: translateX(24px);
+}
